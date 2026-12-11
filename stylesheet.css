@@ -19,10 +19,8 @@ header {
   font-size: 15px;
   font-weight: bold;
 }
-/*
-  
-   the hero photo 
-*/
+/* the hero image styling */
+
 .hero {
   min-height: 360px;
   padding: 32px 8%;
@@ -132,4 +130,42 @@ color: #ffffff;
   #places {
     padding: 32px 24px;
   }
+}
+/* Style the map section */
+.map-section {
+  padding: 48px 8%;
+}
+
+.map-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+#map {
+  height: 400px;
+  background-color: #e5e9dd;
+  border-radius: 8px;
+}
+
+/* Add a media query for smaller screens */
+
+@media (max-width: 520px) {
+  #map {
+    height: 300px;
+  }
+}
+/* Footer styling */
+
+footer {
+  padding: 20px 8%;
+  background-color: #173a32;
+  color: #ffffff;
+}
+/* Style the footer paragraphs */
+footer p {
+  margin: 6px 0;
+}
+
+footer .site-logo {
+  color: #ffffff;
 }

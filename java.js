@@ -1,19 +1,27 @@
 const reviewForm = document.querySelector("#review-form");
 const reviewList = document.querySelector("#review-list");
-const starButtons = document.querySelectorAll(".star-rating button");
-const storageKey = "bornenes-jord-reviews";
+const starButtons = reviewForm
+  ? Array.from(reviewForm.querySelectorAll(".star-rating button"))
+  : [];
+const storageKey = reviewForm?.dataset.reviewStorage || "page-reviews";
 let selectedRating = 0;
 
 function getSavedReviews() {
   try {
-    return JSON.parse(localStorage.getItem(storageKey)) || [];
+    const savedReviews = JSON.parse(localStorage.getItem(storageKey));
+    return Array.isArray(savedReviews) ? savedReviews : [];
   } catch (error) {
+    console.error("Could not read saved reviews:", error);
     return [];
   }
 }
 
 function saveReviews(reviews) {
-  localStorage.setItem(storageKey, JSON.stringify(reviews));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(reviews));
+  } catch (error) {
+    console.error("Could not save review:", error);
+  }
 }
 
 function formatStars(rating) {
@@ -21,11 +29,18 @@ function formatStars(rating) {
 }
 
 function formatDate(dateString) {
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
   return new Intl.DateTimeFormat(undefined, {
     year: "numeric",
-    month: "long",
-    day: "numeric"
-  }).format(new Date(dateString));
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(date);
 }
 
 function updateStars(rating, preview = false) {
@@ -44,7 +59,7 @@ function createReviewCard(review) {
 
   const rating = document.createElement("p");
   rating.className = "review-rating";
-  rating.textContent = formatStars(review.rating);
+  rating.textContent = `${formatStars(review.rating)} ${review.rating} / 5`;
 
   const comment = document.createElement("p");
   comment.textContent = review.comment;
@@ -58,6 +73,10 @@ function createReviewCard(review) {
 }
 
 function showSavedReviews() {
+  if (!reviewList) {
+    return;
+  }
+
   getSavedReviews()
     .slice()
     .reverse()
@@ -66,59 +85,91 @@ function showSavedReviews() {
     });
 }
 
-starButtons.forEach((button) => {
-  button.addEventListener("mouseenter", () => {
-    updateStars(Number(button.dataset.rating), true);
+if (reviewForm && reviewList) {
+  starButtons.forEach((button) => {
+    button.addEventListener("mouseenter", () => {
+      updateStars(Number(button.dataset.rating), true);
+    });
+
+    button.addEventListener("mouseleave", () => {
+      starButtons.forEach((star) => star.classList.remove("preview"));
+    });
+
+    button.addEventListener("click", () => {
+      selectedRating = Number(button.dataset.rating);
+      updateStars(selectedRating);
+    });
+
+    button.addEventListener("focus", () => {
+      updateStars(Number(button.dataset.rating), true);
+    });
+
+    button.addEventListener("blur", () => {
+      starButtons.forEach((star) => star.classList.remove("preview"));
+    });
   });
 
-  button.addEventListener("mouseleave", () => {
-    starButtons.forEach((star) => star.classList.remove("preview"));
+  reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (selectedRating === 0) {
+      alert("Please choose a star rating.");
+      return;
+    }
+
+    const name = document.querySelector("#review-name").value.trim();
+    const comment = document.querySelector("#review-comment").value.trim();
+
+    if (!name || !comment) {
+      return;
+    }
+
+    const review = {
+      name,
+      comment,
+      rating: selectedRating,
+      date: new Date().toISOString()
+    };
+
+    const reviews = getSavedReviews();
+    reviews.push(review);
+    saveReviews(reviews);
+
+    reviewList.prepend(createReviewCard(review));
+    reviewForm.reset();
+    selectedRating = 0;
+    updateStars(0);
   });
 
-  button.addEventListener("click", () => {
-    selectedRating = Number(button.dataset.rating);
-    updateStars(selectedRating);
-  });
+  showSavedReviews();
+}
 
-  button.addEventListener("focus", () => {
-    updateStars(Number(button.dataset.rating), true);
-  });
+const carouselTrack = document.querySelector(".carousel-track");
+const backButton = document.querySelector(".carousel-arrow-back");
+const nextButton = document.querySelector(".carousel-arrow-next");
 
-  button.addEventListener("blur", () => {
-    starButtons.forEach((star) => star.classList.remove("preview"));
-  });
-});
+if (carouselTrack && backButton && nextButton) {
+  function getGalleryScrollDistance() {
+    const firstCard = carouselTrack.querySelector(".gallery-card");
+    if (!firstCard) {
+      return 0;
+    }
 
-reviewForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  if (selectedRating === 0) {
-    alert("Please choose a star rating.");
-    return;
+    const gap = parseFloat(getComputedStyle(carouselTrack).gap) || 0;
+    return firstCard.getBoundingClientRect().width + gap;
   }
 
-  const name = document.querySelector("#review-name").value.trim();
-  const comment = document.querySelector("#review-comment").value.trim();
+  backButton.addEventListener("click", () => {
+    carouselTrack.scrollBy({
+      left: -getGalleryScrollDistance(),
+      behavior: "smooth"
+    });
+  });
 
-  if (!name || !comment) {
-    return;
-  }
-
-  const review = {
-    name,
-    comment,
-    rating: selectedRating,
-    date: new Date().toISOString()
-  };
-
-  const reviews = getSavedReviews();
-  reviews.push(review);
-  saveReviews(reviews);
-
-  reviewList.prepend(createReviewCard(review));
-  reviewForm.reset();
-  selectedRating = 0;
-  updateStars(0);
-});
-
-showSavedReviews();
+  nextButton.addEventListener("click", () => {
+    carouselTrack.scrollBy({
+      left: getGalleryScrollDistance(),
+      behavior: "smooth"
+    });
+  });
+}

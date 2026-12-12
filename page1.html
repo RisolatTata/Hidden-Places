@@ -18,7 +18,7 @@
       <div class="detail-image-wrap">
       <img
   class="detail-photo"
-  src="images/page1-hero.jpg"
+  src="images/børnenesjord.png"
   alt="Wooden climbing frames and a slide at Børnenes Jord">
       <div class="detail-hero-content">
         <p>Children's outdoor and indoor activities are in one place</p>
@@ -29,23 +29,30 @@
     </section>
     <!--A GALLERY OF IMAGES -->
     <section class="explore-gallery">
-  <h2>Three places to explore</h2>
+  <h2>Photo gallery</h2>
 
-  <div class="gallery-grid">
-    <article class="gallery-card">
-      <img src="images/page1-hero.jpg" alt="Play area at Børnenes Jord">
-      <h3>Børnenes Jord</h3>
-    </article>
+  <div class="carousel">
+    <button class="carousel-arrow carousel-arrow-back" type="button" aria-label="Previous photos">&lsaquo;</button>
 
-    <article class="gallery-card">
-      <img src="images/børnenesjord.png" alt="Creative indoor play area">
-      <h3>Creative play</h3>
-    </article>
+    <div class="gallery-grid carousel-track">
+      <article class="gallery-card">
+        <img src="images/crearoom-converted.jpg" alt="Creative room at Børnenes Jord">
+      </article>
 
-    <article class="gallery-card">
-      <img src="images/pulkselv.png" alt="Outdoor activities">
-      <h3>Outdoor fun</h3>
-    </article>
+      <article class="gallery-card">
+        <img src="images/gate-converted.jpg" alt="Gate at Børnenes Jord">
+      </article>
+
+      <article class="gallery-card">
+        <img src="images/goats-converted.jpg" alt="Animals at Børnenes Jord">
+      </article>
+
+      <article class="gallery-card">
+        <img src="images/tireswing-converted.jpg" alt="Tire swing at Børnenes Jord">
+      </article>
+    </div>
+
+    <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next photos">&rsaquo;</button>
   </div>
 </section>
    <!-- SECTION FOR LIST OF PLACES TO VISIT -->
@@ -87,7 +94,7 @@
 <section class="family-reviews">
   <h2>Family reviews</h2>
 
-  <form id="review-form" class="review-form">
+  <form id="review-form" class="review-form" data-review-storage="bornenes-jord-reviews">
     <h3>Leave a comment</h3>
 
     <label for="review-name">Name</label>

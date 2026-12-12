@@ -150,17 +150,17 @@ color: #ffffff;
 }
 /* Style the map section */
 .map-section {
-  padding: 48px 8%;
+  padding: 32px 8%;
 }
 
 .map-section h2 {
-  margin: 0 0 20px;
-  font-size: clamp(24px, 4vw, 36px);
+  margin: 0 0 14px;
+  font-size: clamp(20px, 3vw, 28px);
 }
 
 #map {
   position: relative;
-  height: 400px;
+  height: 300px;
   background-color: #e5e9dd;
   border-radius: 8px;
   overflow: hidden;
@@ -244,8 +244,9 @@ footer .site-logo {
 .detail-photo {
   display: block;
   width: 100%;
-  height: 420px;
+  height: 300px;
   object-fit: cover;
+  object-position: center;
 }
 /*Giving the text some side spacing without narrowing the photo*/
 .detail-hero > p,
@@ -255,32 +256,41 @@ footer .site-logo {
 }
 /*Style the detail-page heading and text*/
 .detail-hero h1 {
-  margin-top: 12px;
-  margin-bottom: 12px;
-  font-size: clamp(36px, 6vw, 64px);
+  margin: 6px 0 0;
+  font-size: clamp(30px, 4vw, 48px);
   line-height: 1;
 }
 
 .detail-hero p {
   max-width: 720px;
-  line-height: 1.6;
+  line-height: 1.5;
+  font-size: 13px;
 }
 
 /*make the small line above the Børnenes Jord heading look like a label.
 :first-of-type selects the first <p> inside .detail-hero—your “Children’s outdoor and indoor activities” line. The font size, weight, and letter spacing make it read like a small section label. The text remains unchanged in HTML.*/
 
 .detail-hero > p:first-of-type {
-  margin-top: 28px;
-  font-size: 10px;
+  margin-top: 18px;
+  margin-left: 8%;
+  margin-right: 8%;
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.detail-hero-content p {
+  margin: 0 0 6px;
+  font-size: 9px;
   font-weight: bold;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 /*Shorten the detail photo on mobile*/
 @media (max-width: 520px) {
   .detail-photo {
-    height: 280px;
+    height: 220px;
   }
 }
 
@@ -293,7 +303,7 @@ footer .site-logo {
 .detail-hero-content {
   position: absolute;
   left: 8%;
-  bottom: 24px;
+  bottom: 18px;
   z-index: 1;
   color: #ffffff;
 }
@@ -302,41 +312,51 @@ footer .site-logo {
   filter: brightness(0.55);
 }
 
+.screenshot-hero .detail-photo {
+  filter: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.screenshot-hero .detail-hero-content {
+  display: none;
+}
+
 /*HERE STARTS STYLE THE "BEFORE YOU VISIT" SECTION ON PAGE 1*/
 
 .visit-info {
-  padding: 48px 8%;
+  padding: 32px 8%;
   background-color: #f7f7ef;
 }
 
 .visit-info h2 {
-  margin: 0 0 20px;
-  font-size: clamp(24px, 4vw, 36px);
+  margin: 0 0 14px;
+  font-size: clamp(20px, 3vw, 28px);
 }
 
 .visit-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 .info-card {
-  padding: 18px;
+  padding: 14px;
   background-color: #ffffff;
   border: 1px solid #dfe5db;
   border-radius: 8px;
 }
 
 .info-card h3 {
-  margin: 0 0 12px;
-  font-size: 18px;
+  margin: 0 0 8px;
+  font-size: 14px;
 }
 
 .info-card ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 11px;
+  line-height: 1.55;
 }
 
 @media (max-width: 520px) {
@@ -348,22 +368,22 @@ footer .site-logo {
 /*EXPLORE THE GALERY SECTION STYLES HERE*/
 
 .explore-gallery {
-  padding: 48px 8%;
+  padding: 32px 8%;
   background-color: #ffffff;
 }
 
 .explore-gallery h2 {
-  margin: 0 0 20px;
-  font-size: clamp(24px, 4vw, 36px);
+  margin: 0 0 14px;
+  font-size: clamp(20px, 3vw, 28px);
 }
 
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 16px;
 }
 
 .gallery-card {
+  flex: 0 0 calc((100% - 48px) / 4);
   overflow: hidden;
   background-color: #f7f7ef;
   border-radius: 8px;
@@ -373,7 +393,8 @@ footer .site-logo {
   display: block;
   width: 100%;
   height: 180px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .gallery-card h3 {
@@ -382,31 +403,83 @@ footer .site-logo {
   font-size: 16px;
 }
 
+.carousel {
+  position: relative;
+}
+
+.carousel-track {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track .gallery-card {
+  scroll-snap-align: start;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #173a32;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 26px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.carousel-arrow-back {
+  left: -18px;
+}
+
+.carousel-arrow-next {
+  right: -18px;
+}
+
 @media (max-width: 520px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
+  .gallery-card {
+    flex-basis: 82%;
+  }
+
+  .carousel-arrow-back {
+    left: 8px;
+  }
+
+  .carousel-arrow-next {
+    right: 8px;
   }
 }
 /* HERE STARTS STYLES FOR FAMILY RE-VIEW SECTION*/
 
 .family-reviews {
-  padding: 48px 8%;
+  padding: 32px 8%;
   background-color: #f7f7ef;
 }
 
 .family-reviews h2 {
-  margin: 0 0 20px;
-  font-size: clamp(24px, 4vw, 36px);
+  margin: 0 0 14px;
+  font-size: clamp(20px, 3vw, 28px);
 }
 
 .review-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 .review-card {
-  padding: 18px;
+  padding: 14px;
   background-color: #ffffff;
   border: 1px solid #dfe5db;
   border-radius: 8px;
@@ -414,18 +487,19 @@ footer .site-logo {
 
 .review-card h3 {
   margin: 0 0 8px;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .review-card p {
   margin: 6px 0;
   line-height: 1.5;
+  font-size: 12px;
 }
 
 .review-form {
-  max-width: 620px;
-  margin-bottom: 24px;
-  padding: 18px;
+  max-width: 520px;
+  margin-bottom: 16px;
+  padding: 14px;
   background-color: #ffffff;
   border: 1px solid #dfe5db;
   border-radius: 8px;

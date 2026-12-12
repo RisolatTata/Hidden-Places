@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Køst Ørnereden</title>
+  <link rel="stylesheet" href="stylesheet.css">
+  <script src="java.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="site-logo" href="index.html">Secret Places</a>
+    <nav aria-label="Main navigation">
+      <a class="home-link" href="index.html">Home</a>
+    </nav>
+  </header>
+  <main>
+    <section class="detail-hero screenshot-hero">
+      <div class="detail-image-wrap">
+        <img class="detail-photo" src="images/kost-hero.png" alt="Place at Køst Ørnereden">
+        <div class="detail-hero-content">
+          <p>Forest play and outdoor activities</p>
+          <h1>Køst Ørnereden</h1>
+        </div>
+      </div>
+      <p>Discover a forest place near Aarhus. This page is currently using placeholder text and can be updated later.</p>
+    </section>
+
+    <section class="explore-gallery">
+      <h2>Photo gallery</h2>
+      <div class="carousel">
+        <button class="carousel-arrow carousel-arrow-back" type="button" aria-label="Previous photos">&lsaquo;</button>
+        <div class="gallery-grid carousel-track">
+          <article class="gallery-card"><img src="images/kost.jpg" alt="Køst Ørnereden placeholder photo"></article>
+          <article class="gallery-card"><img src="images/køstplat1.jpg" alt="Køst Ørnereden gallery placeholder"></article>
+          <article class="gallery-card"><img src="images/køstplay2-converted.jpg" alt="Køst Ørnereden gallery placeholder"></article>
+          <article class="gallery-card"><img src="images/køststair-converted.jpg" alt="Køst Ørnereden gallery placeholder"></article>
+        </div>
+        <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next photos">&rsaquo;</button>
+      </div>
+    </section>
+
+    <section class="visit-info">
+      <h2>Before you visit</h2>
+      <div class="visit-grid">
+        <article class="info-card"><h3>Facilities</h3><ul><li>Placeholder facility</li><li>Placeholder facility</li></ul></article>
+        <article class="info-card"><h3>Activities</h3><ul><li>Placeholder activity</li><li>Placeholder activity</li></ul></article>
+        <article class="info-card"><h3>Good to know</h3><ul><li>Placeholder information</li><li>Placeholder information</li></ul></article>
+      </div>
+    </section>
+
+    <section class="family-reviews">
+      <h2>Family reviews</h2>
+
+      <form id="review-form" class="review-form" data-review-storage="kost-ornereden-reviews">
+        <h3>Leave a comment</h3>
+
+        <label for="review-name">Name</label>
+        <input id="review-name" name="name" type="text" required>
+
+        <fieldset class="star-rating">
+          <legend>Your rating</legend>
+          <button type="button" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </fieldset>
+
+        <label for="review-comment">Comment</label>
+        <textarea id="review-comment" name="comment" rows="4" required></textarea>
+
+        <button class="review-submit" type="submit">Post comment</button>
+      </form>
+
+      <div class="review-grid" id="review-list">
+        <article class="review-card">
+          <h3>Placeholder name</h3>
+          <p class="review-rating">★★★★★ <span>5 / 5</span></p>
+          <p>Placeholder review text.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <h2>Find it on the map</h2>
+      <div id="map">
+        <iframe title="Map showing Køst Ørnereden" src="https://www.google.com/maps?q=K%C3%B8st+%C3%98rnereden,+Aarhus&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="map-place-dot" href="https://www.google.com/maps/dir/?api=1&destination=K%C3%B8st+%C3%98rnereden,+Aarhus" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Køst Ørnereden in Google Maps"><span>Køst Ørnereden</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p class="site-logo">Secret Places</p>
+    <p>A little guide to Aarhus, Denmark.</p>
+  </footer>
+</body>
+</html>

@@ -33,6 +33,9 @@ header {
   font-size: 15px;
   font-weight: bold;
 }
+.site-logo {
+  text-decoration: none;
+}
 /* THE HERO IMAGE STYLING */
 
 .hero {
@@ -156,9 +159,61 @@ color: #ffffff;
 }
 
 #map {
+  position: relative;
   height: 400px;
   background-color: #e5e9dd;
   border-radius: 8px;
+  overflow: hidden;
+}
+
+#map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-place-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background-color: #d72638;
+  box-shadow: 0 3px 10px rgba(23, 58, 50, 0.35);
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+}
+
+.map-place-dot span {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: #173a32;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  transform: translateX(-50%);
+}
+
+.map-dot-born {
+  left: 50%;
+  top: 50%;
+}
+
+.map-dot-pulk {
+  left: 50%;
+  top: 50%;
+}
+
+.map-dot-kost {
+  left: 50%;
+  top: 50%;
 }
 
 /* Add a media query for smaller screens */
@@ -245,4 +300,210 @@ footer .site-logo {
 
 .detail-photo {
   filter: brightness(0.55);
+}
+
+/*HERE STARTS STYLE THE "BEFORE YOU VISIT" SECTION ON PAGE 1*/
+
+.visit-info {
+  padding: 48px 8%;
+  background-color: #f7f7ef;
+}
+
+.visit-info h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.info-card {
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #dfe5db;
+  border-radius: 8px;
+}
+
+.info-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 520px) {
+  .visit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*EXPLORE THE GALERY SECTION STYLES HERE*/
+
+.explore-gallery {
+  padding: 48px 8%;
+  background-color: #ffffff;
+}
+
+.explore-gallery h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery-card {
+  overflow: hidden;
+  background-color: #f7f7ef;
+  border-radius: 8px;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.gallery-card h3 {
+  margin: 0;
+  padding: 14px;
+  font-size: 16px;
+}
+
+@media (max-width: 520px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* HERE STARTS STYLES FOR FAMILY RE-VIEW SECTION*/
+
+.family-reviews {
+  padding: 48px 8%;
+  background-color: #f7f7ef;
+}
+
+.family-reviews h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.review-card {
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #dfe5db;
+  border-radius: 8px;
+}
+
+.review-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.review-card p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.review-form {
+  max-width: 620px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #dfe5db;
+  border-radius: 8px;
+}
+
+.review-form h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.review-form label,
+.review-form legend {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid #ccd6ce;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.star-rating {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.star-rating button {
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: #ccd6ce;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.star-rating button.selected,
+.star-rating button.preview {
+  color: #d69a20;
+}
+
+.review-submit {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #173a32;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.review-date {
+  color: #66766f;
+  font-size: 12px;
+}
+
+.review-rating {
+  color: #d69a20;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.review-rating span {
+  float: right;
+  color: #173a32;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
 }

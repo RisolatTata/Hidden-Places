@@ -48,7 +48,51 @@
  <!-- Map card's container start here -->
   <section class="map-section">
   <h2>Find them on the map</h2>
-  <div id="map"></div>
+  <div id="map">
+    <iframe
+      title="Map of Aarhus with three hidden places"
+      src="https://www.google.com/maps?q=56.052000,9.942000&z=9&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+
+    <a
+      class="map-place-dot map-dot-born"
+      href="https://www.google.com/maps/search/?api=1&query=B%C3%B8rnenes+Jord,Aarhus"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Børnenes Jord in Google Maps"
+      data-lat="56.1625559"
+      data-lng="10.2081378"
+    >
+      <span>Børnenes Jord</span>
+    </a>
+
+    <a
+      class="map-place-dot map-dot-pulk"
+      href="https://www.google.com/maps/search/?api=1&query=Pluk+Selv,Aarhus"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Pluk Selv in Google Maps"
+      data-lat="55.9419720"
+      data-lng="9.6446960"
+    >
+      <span>Pluk Selv Aarhus</span>
+    </a>
+
+    <a
+      class="map-place-dot map-dot-kost"
+      href="https://www.google.com/maps/search/?api=1&query=K%C3%B8st+%C3%98rnereden"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Køst Ørnereden in Google Maps"
+      data-lat="56.1013102"
+      data-lng="10.2370190"
+    >
+      <span>Køst Ørnereden</span>
+    </a>
+  </div>
 </section>
 </main>
  <!-- Footer code  starts here -->
@@ -56,6 +100,40 @@
   <p class="site-logo">Secret Places</p>
   <p>A little guide to Aarhus, Denmark.</p>
 </footer>
-  
+
+<script>
+  const map = document.querySelector("#map");
+
+  function longitudeToWorld(lng, zoom) {
+    return ((lng + 180) / 360) * 256 * Math.pow(2, zoom);
+  }
+
+  function latitudeToWorld(lat, zoom) {
+    const radians = lat * Math.PI / 180;
+    return (
+      (1 - Math.log(Math.tan(radians) + 1 / Math.cos(radians)) / Math.PI) / 2
+    ) * 256 * Math.pow(2, zoom);
+  }
+
+  function positionMapDots() {
+    const zoom = 9;
+    const centerLat = 56.052;
+    const centerLng = 9.942;
+    const centerX = longitudeToWorld(centerLng, zoom);
+    const centerY = latitudeToWorld(centerLat, zoom);
+
+    document.querySelectorAll(".map-place-dot").forEach((dot) => {
+      const dotX = longitudeToWorld(Number(dot.dataset.lng), zoom);
+      const dotY = latitudeToWorld(Number(dot.dataset.lat), zoom);
+
+      dot.style.left = `${(map.clientWidth / 2) + dotX - centerX}px`;
+      dot.style.top = `${(map.clientHeight / 2) + dotY - centerY}px`;
+    });
+  }
+
+  positionMapDots();
+  window.addEventListener("resize", positionMapDots);
+</script>
+
 </body>
 </html>

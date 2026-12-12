@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First Page</title>
   <link rel="stylesheet" href="stylesheet.css">
+  <script src="java.js" defer></script>
 </head>
 <body>
   <header>
@@ -26,19 +27,128 @@
       </div>
       <p>Discover a creative space in Aarhus. A place for children to play, explore and learn. Børnenes Jord is a unique playground that offers a variety of activities for children up to 6 years old. From climbing structures to sandpits, there is something for everyone. Børnenes Jord is the perfect destination. Come and explore!</p>
     </section>
+    <!--A GALLERY OF IMAGES -->
+    <section class="explore-gallery">
+  <h2>Three places to explore</h2>
+
+  <div class="gallery-grid">
+    <article class="gallery-card">
+      <img src="images/page1-hero.jpg" alt="Play area at Børnenes Jord">
+      <h3>Børnenes Jord</h3>
+    </article>
+
+    <article class="gallery-card">
+      <img src="images/børnenesjord.png" alt="Creative indoor play area">
+      <h3>Creative play</h3>
+    </article>
+
+    <article class="gallery-card">
+      <img src="images/pulkselv.png" alt="Outdoor activities">
+      <h3>Outdoor fun</h3>
+    </article>
+  </div>
+</section>
    <!-- SECTION FOR LIST OF PLACES TO VISIT -->
 <section class="visit-info">
   <h2>Before you visit</h2>
-  <article class="info-card">
-    <h3>Facilities</h3>
-    <ul>
-      <li>a</li>
-      <li>b</li>
-      <li>c</li>
-    </ul>
-  </article>
+
+  <div class="visit-grid">
+    <article class="info-card">
+      <h3>Facilities</h3>
+      <ul>
+        <li>Indoor play areas</li>
+        <li>Outdoor playground</li>
+        <li>Baby changing room</li>
+        <li>Picnic areas</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Activities</h3>
+      <ul>
+        <li>Climbing structures</li>
+        <li>Sandpits</li>
+        <li>Creative play</li>
+        <li>Learning activities</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Suitable for children up to 4 years</li>
+        <li>Recommended visit duration: 2–3 hours</li>
+        <li>Bring outdoor clothing</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<!--HERE STARTS FAMILY RE-VIEW SECTION-->
+<section class="family-reviews">
+  <h2>Family reviews</h2>
+
+  <form id="review-form" class="review-form">
+    <h3>Leave a comment</h3>
+
+    <label for="review-name">Name</label>
+    <input id="review-name" name="name" type="text" required>
+
+    <fieldset class="star-rating">
+      <legend>Your rating</legend>
+      <button type="button" data-rating="1" aria-label="1 star">★</button>
+      <button type="button" data-rating="2" aria-label="2 stars">★</button>
+      <button type="button" data-rating="3" aria-label="3 stars">★</button>
+      <button type="button" data-rating="4" aria-label="4 stars">★</button>
+      <button type="button" data-rating="5" aria-label="5 stars">★</button>
+    </fieldset>
+
+    <label for="review-comment">Comment</label>
+    <textarea id="review-comment" name="comment" rows="4" required></textarea>
+
+    <button class="review-submit" type="submit">Post comment</button>
+  </form>
+
+  <div class="review-grid" id="review-list">
+    <article class="review-card">
+      <h3>Laura Jensen</h3>
+      <p class="review-rating">★★★★★ <span>4.8 / 5</span></p>
+      <p>Placeholder review text.</p>
+    </article>
+
+    <article class="review-card">
+      <h3>Mark Hansen</h3>
+      <p class="review-rating">★★★★☆ <span>4.5 / 5</span></p>
+      <p>Placeholder review text.</p>
+    </article>
+  </div>
+</section>
+<section class="map-section">
+  <h2>Find them on the map</h2>
+  <div id="map">
+    <iframe
+      title="Map showing Børnenes Jord in Aarhus"
+      src="https://www.google.com/maps?q=B%C3%B8rnenes+Jord,Aarhus&z=14&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+
+    <a
+      class="map-place-dot"
+      href="https://www.google.com/maps/dir/?api=1&destination=B%C3%B8rnenes+Jord%2C+Aarhus"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open directions to Børnenes Jord in Google Maps"
+    >
+      <span>Børnenes Jord</span>
+    </a>
+  </div>
 </section>
   </main>
+  <footer>
+  <p class="site-logo">Secret Places</p>
+  <p>A little guide to Aarhus, Denmark.</p>
+</footer>
   
 </body>
 </html>

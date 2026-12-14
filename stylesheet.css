@@ -86,6 +86,13 @@ color: #ffffff;
   font-size: clamp(24px, 4vw, 36px);
 }
 
+.large-text {
+  margin: 12px 0 24px;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.5;
+  
+}
+
 /*Make the cards arrange themselves responsively*/
 #places {
   display: grid;
